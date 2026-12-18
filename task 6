@@ -1,0 +1,96 @@
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T6: AI Feature, Testing & Release Build</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    body { background: #f1f5f9; color: #0f172a; padding: 20px; }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .topbar h1 { font-size: 21px; }
+    .muted { font-size: 13px; color: #64748b; }
+    .pill { background: #dbeafe; color: #1d4ed8; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .pill.green { background: #dcfce7; color: #15803d; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .card h3 { font-size: 16px; margin-bottom: 8px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 5px; color: #1e293b; }
+    input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 14px; background: #fff; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid #e2e8f0; background: #f8fafc; padding: 11px 12px; border-radius: 10px; margin-top: 8px; flex-wrap: wrap; }
+    .badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .done { background: #dcfce7; color: #15803d; }
+    .pending { background: #fef3c7; color: #b45309; }
+    .info { background: #e0f2fe; color: #0369a1; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; }
+    .btn.full { width: 100%; padding: 11px; margin-top: 12px; }
+    .btn.ok { background: #15803d; }
+    .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .progress-fill { height: 100%; background: #16a34a; transition: width 0.25s ease; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <h1>T6: AI Feature, Testing & Release Build</h1>
+        <p class="muted">Main Output: Release-ready mobile application</p>
+      </div>
+      <span class="pill green">26T-M2-AD • T6</span>
+    </header>
+    <section id="pageContent"></section>
+  </div>
+
+  <script>
+    const state = {
+      qaChecks: { T1: true, T2: false, T3: false, T4: false, T5: false }
+    };
+    const pageContent = document.getElementById("pageContent");
+
+    function render() {
+      const keys = Object.keys(state.qaChecks);
+      const passed = keys.filter(k => state.qaChecks[k]).length;
+      const pct = Math.round((passed / keys.length) * 100);
+
+      pageContent.innerHTML = `
+        <div class="grid-2">
+          <div class="card">
+            <h3>AI Intern Study & Task Assistant</h3>
+            <label>Topic or Task</label>
+            <input id="t6Topic" placeholder="e.g., REST API testing or Release APK" />
+            <button class="btn ok full" onclick="t6Generate()">Generate Smart Action Plan</button>
+            <div id="t6Plan" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="card">
+            <h3>QA Checklist & Release Readiness (${pct}%)</h3>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            ${keys.map(k => `
+              <label class="row" style="cursor:pointer;">
+                <span>${k} Module Verified</span>
+                <input type="checkbox" ${state.qaChecks[k] ? "checked" : ""} onchange="toggleQa('${k}')" style="width:auto;margin:0;" />
+              </label>
+            `).join("")}
+            <div style="margin-top:12px;">
+              <span class="pill ${pct === 100 ? "green" : ""}">${pct === 100 ? "Release-ready mobile application" : "Complete QA checks for release"}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.t6Generate = () => {
+      const topic = document.getElementById("t6Topic").value.trim() || "P01 Release Build";
+      document.getElementById("t6Plan").innerHTML = `
+        <div class="row"><div><strong>Step 1:</strong> Review scope & edge cases for <em>${topic}</em>.</div><span class="badge info">Plan</span></div>
+        <div class="row"><div><strong>Step 2:</strong> Run end-to-end checks on Login, Forms, API & Offline Sync.</div><span class="badge pending">Test</span></div>
+        <div class="row"><div><strong>Step 3:</strong> Package final build (v1.0.0) & capture screenshots.</div><span class="badge done">Ship</span></div>
+      `;
+    };
+    window.toggleQa = (k) => { state.qaChecks[k] = !state.qaChecks[k]; render(); };
+    render();
+  </script>
+</body>
+</html>
